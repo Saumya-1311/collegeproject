@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal Details</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="hero">
+      <h1>College Information Portal</h1>
+      <p>Read the full information below.</p>
+      <a href="/portal" class="button">Back to Portal</a>
+    </div>
+
+    <div class="main">
+      <% if (item) { %>
+      <div class="page-box">
+        <img src="<%= item.img %>" alt="<%= item.title %>" />
+        <p class="small"><%= item.source %> | <%= item.date %></p>
+        <h2><%= item.title %></h2>
+        <p><%= item.content %></p>
+      </div>
+      <% } else { %>
+      <div class="page-box">
+        <h2>No information found</h2>
+        <a href="/portal" class="top-link">Go Back</a>
+      </div>
+      <% } %>
+    </div>
+  </body>
+</html>

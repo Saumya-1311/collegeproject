@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>College Portal</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="hero">
+      <h1>College Information Portal</h1>
+      <p>Browse all important college topics in one place.</p>
+      <a href="/" class="button">Home</a>
+    </div>
+
+    <div class="main">
+      <div class="grid">
+        <% info.forEach(function(item) { %>
+        <div class="info-box">
+          <img src="<%= item.img %>" alt="<%= item.title %>" />
+          <div class="info-text">
+            <p class="small"><%= item.source %> | <%= item.date %></p>
+            <h2><%= item.title %></h2>
+            <p><%= item.content.substring(0, 120) %>...</p>
+            <a href="/portal/<%= item.id %>" class="top-link">Read More</a>
+          </div>
+        </div>
+        <% }); %>
+      </div>
+    </div>
+  </body>
+</html>
